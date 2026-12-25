@@ -24,7 +24,7 @@
 function weatherLabel(c){if(c===0)return ['☀️','맑음'];if(c<=2)return ['🌤️','구름 조금'];if(c===3)return ['☁️','흐림'];if(c<=48)return ['🌫️','안개'];if(c<=57)return ['🌦️','이슬비'];if(c<=67)return ['🌧️','비'];if(c<=77)return ['❄️','눈'];if(c<=82)return ['🌧️','소나기'];if(c<=86)return ['🌨️','눈 소나기'];return ['⛈️','뇌우']}
 async function loadWeather(){const status=document.querySelector('#weatherStatus'),grid=document.querySelector('#weatherDays'),button=document.querySelector('#weatherRefresh');button.disabled=true;status.textContent='날씨를 불러오는 중…';try{const params=new URLSearchParams({latitude:'36.99',longitude:'129.40',current:'temperature_2m,apparent_temperature,weather_code,wind_speed_10m',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',timezone:'Asia/Seoul',forecast_days:'7'});const res=await fetch('https://api.open-meteo.com/v1/forecast?'+params);if(!res.ok)throw Error();const {current:c,daily:d}=await res.json();const [icon,label]=weatherLabel(c.weather_code);status.textContent=`${icon} ${label} · ${Math.round(c.temperature_2m)}°C · 체감 ${Math.round(c.apparent_temperature)}°C · 바람 ${Math.round(c.wind_speed_10m)} km/h`;grid.innerHTML=d.time.map((t,i)=>{const [ico,desc]=weatherLabel(d.weather_code[i]);const day=new Date(t+'T12:00:00').toLocaleDateString('ko-KR',{month:'short',day:'numeric',weekday:'short'});return `<div class="weather-day"><div>${day}</div><div class="weather-icon">${ico}</div><b>${desc}</b><div>${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°</div><div>☂ ${d.precipitation_probability_max[i]}%</div></div>`}).join('')}catch{status.textContent='날씨를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러주세요.';grid.innerHTML=''}finally{button.disabled=false}}
 document.querySelector('#weatherRefresh').addEventListener('click',loadWeather);loadWeather();
-const original=[
+const previous=[
 {title:'1일차',subtitle:'울진 도착 · 후포 바다 코스',hint:'대구에서 울진으로 바로 이동하는 날이에요. 후포는 울진 남쪽이라 숙소가 북쪽이면 들르지 말고 숙소 쪽으로 바로 이동하는 편이 좋아요.',items:[
 {time:'09:00',title:'대구 출발 · 울진으로 이동',type:'이동',note:'교통 상황을 확인하고 중간에 휴게소에서 쉬어가요. 풀빌라 위치와 체크인 시간을 먼저 확인.'},
 {time:'12:00',title:'점심 · 후포 손칼국수와 만두',type:'식사',note:'풍경시골손칼국수 후포점에서 칼국수·만두·파전을 후보로 골라요. 영업일과 메뉴를 방문 전에 확인하세요.',map:'울진 후포 풍경시골손칼국수'},
@@ -43,7 +43,29 @@ const original=[
 {time:'12:30',title:'점심 · 울진읍 또는 이동 중 식사',type:'식사',note:'울진읍에서 식사하거나 귀가 동선에 맞춰 휴게소에서 쉬어가요.',map:'울진읍 맛집'},
 {time:'14:00',title:'울진 출발 · 대구로',type:'이동',note:'실제 출발 시각은 풀빌라 위치와 교통 상황에 맞춰 조정해요.'}]}
 ];
+const original=[
+{title:'1일차',subtitle:'울진 도착 · 하트해변과 해양과학관',hint:'죽변에서 하트해변 전망을 본 뒤 국립울진해양과학관으로 이동해요. 과학관 휴관일과 입장 마감 시간을 확인하고 숙소 위치에 맞춰 시간을 조정하세요.',items:[
+{time:'09:00',title:'대구 출발 · 울진으로 이동',type:'이동',note:'숙소 위치와 교통 상황을 확인하고 쉬어가며 이동해요.'},
+{time:'12:00',title:'점심 · 죽변 산드레 갈비탕',type:'식사',note:'왕갈비탕 메뉴와 영업 여부를 확인해요. 대안으로 죽변맛집 오삼불고기도 있어요.',map:'울진 죽변 산드레'},
+{time:'13:00',title:'하트해변 · 폭풍속으로 세트장',type:'관광',note:'죽변등대 옆에서 하트 모양 해변을 내려다보고 사진을 찍어요. 강풍에는 해안길을 조심하세요.',map:'울진 폭풍속으로 세트장'},
+{time:'14:30',title:'국립울진해양과학관 관람',type:'관광',note:'해양 전시를 둘러봐요. 월요일 휴관과 계절별 입장 마감 시간을 확인하세요.',map:'국립울진해양과학관'},
+{time:'16:30',title:'풀빌라 체크인 · 장보기',type:'숙소',note:'숙소 위치와 체크인 시간에 맞춰 조정해요.'},
+{time:'18:30',title:'저녁 · 풀빌라 또는 숙소 근처 식당',type:'식사',note:'바비큐 가능 여부와 준비물을 호스트에게 확인해요.'}]},
+{title:'2일차',subtitle:'월송정 · 평해사구습지 생태공원',hint:'월송정과 평해사구습지 생태공원은 가까워서 함께 둘러보기 좋아요. 울진 남쪽으로 이동하는 시간을 숙소 위치에 맞춰 조정하세요.',items:[
+{time:'09:30',title:'숙소 출발 · 평해로 이동',type:'이동',note:'숙소에서 월송정까지 이동 시간을 확인해요.'},
+{time:'10:30',title:'월송정 · 솔숲 산책',type:'관광',note:'정자와 소나무 숲, 바다 풍경을 둘러봐요.',map:'울진 월송정'},
+{time:'11:30',title:'평해사구습지 생태공원',type:'관광',note:'해안사구와 습지 주변 산책로를 걸어요. 월송정과 가까운 코스예요.',map:'울진 평해사구습지 생태공원'},
+{time:'12:30',title:'점심 · 후포 손칼국수와 만두',type:'식사',note:'풍경시골손칼국수 후포점의 칼국수·만두·파전을 살펴봐요. 영업일을 확인하세요.',map:'울진 후포 풍경시골손칼국수'},
+{time:'15:30',title:'숙소 복귀 · 자유 시간',type:'숙소',note:'해안 산책이나 풀빌라 휴식은 날씨에 맞춰 선택해요.'},
+{time:'19:00',title:'저녁 · 숙소 근처 식당',type:'식사',note:'숙소에서 가까운 식당의 익힌 메뉴를 골라요.'}]},
+{title:'3일차',subtitle:'불영사 · 대구 귀가',hint:'불영사와 불영사계곡을 둘러본 뒤 대구로 돌아가요. 산길과 날씨를 확인하고 귀가 시간을 조정하세요.',items:[
+{time:'09:00',title:'체크아웃 · 짐 정리',type:'숙소',note:'호스트가 안내한 체크아웃 시간에 맞춰요.'},
+{time:'10:30',title:'불영사 · 불영사계곡',type:'관광',note:'사찰과 계곡 풍경을 둘러봐요. 산길 이동 시간을 넉넉히 잡아요.',map:'울진 불영사'},
+{time:'12:30',title:'점심 · 울진읍 또는 이동 중 식사',type:'식사',note:'귀가 동선에 맞춰 익힌 음식 위주로 골라요.',map:'울진읍 한식'},
+{time:'14:00',title:'대구로 귀가',type:'이동',note:'교통 상황에 맞춰 출발 시간을 조정해요.'}]}
+];
 const places=[
+{zone:'남부 · 후포·평해',kind:'여행지',name:'평해사구습지 생태공원',desc:'월송정 인근 해안사구와 습지 산책로. 울진군 평해읍 월송리 319-2.',q:'울진 평해사구습지 생태공원'},
 {zone:'남부 · 후포·평해',kind:'여행지',name:'등기산공원·스카이워크',desc:'후포항 뒤 바다 전망 산책. 우천·강풍에는 입장이 통제될 수 있어요.',q:'울진 등기산 스카이워크'},
 {zone:'남부 · 후포·평해',kind:'여행지',name:'후포항',desc:'울진 대게 산지로 알려진 항구. 항구 풍경과 수산시장 구경을 함께.',q:'울진 후포항'},
 {zone:'남부 · 후포·평해',kind:'여행지',name:'월송정·월송정 솔숲',desc:'관동팔경 정자와 소나무 숲, 바다를 함께 보는 산책 코스.',q:'울진 월송정'},
@@ -78,8 +100,10 @@ const places=[
 const zones=['전체','남부 · 후포·평해','중부 · 근남·왕피천','북부 · 죽변·울진읍','내륙 · 불영계곡·금강송'];let activeZone='전체';
 function renderPlaces(){const filters=document.querySelector('#filters');filters.innerHTML=zones.map(z=>`<button class="filter ${activeZone===z?'active':''}" data-zone="${z}">${z}</button>`).join('');const query=document.querySelector('#findPlace').value.trim().toLowerCase();const filtered=places.filter(p=>(activeZone==='전체'||p.zone===activeZone)&&(!query||`${p.zone} ${p.kind} ${p.name} ${p.desc}`.toLowerCase().includes(query)));const grid=document.querySelector('#placeGrid');if(!filtered.length){grid.innerHTML='<div class="no-results">검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.</div>';return}let prev='';grid.innerHTML=filtered.map(p=>{const heading=activeZone==='전체'&&prev!==p.zone?`<div class="zone-title">${p.zone}</div>`:'';prev=p.zone;return `${heading}<article class="place"><span class="type">${p.kind} · ${p.zone.split(' · ')[0]}</span><h3>${p.name}</h3><p>${p.desc}</p><a class="maplink" href="https://map.naver.com/p/search/${encodeURIComponent(p.q)}" target="_blank" rel="noreferrer">네이버 지도에서 보기 ↗</a></article>`}).join('')}
 const browseRoot=document.querySelector('#discover');browseRoot.addEventListener('click',e=>{const b=e.target.closest('[data-zone]');if(b){activeZone=b.dataset.zone;renderPlaces()}});document.querySelector('#findPlace').addEventListener('input',renderPlaces);renderPlaces();
-let data;try{data=JSON.parse(localStorage.getItem('uljinTrip_v3'))||structuredClone(original)}catch{data=structuredClone(original)}// 기존 기본 일정만 교체하고 직접 편집한 일정은 유지합니다.
-data.forEach(d=>{if(!Array.isArray(d.items))return;d.items.forEach(x=>{if(x.title==='점심 · 후포에서 전복물회 또는 돌솥밥'&&x.map==='울진 후포 삼일식당')Object.assign(x,{title:original[0].items[1].title,map:original[0].items[1].map,...(x.note?.startsWith('후포 방면으로 들어가면 삼일식당')?{note:original[0].items[1].note}:{})});if(x.title==='점심 · 죽변항 대게·홍게 또는 물회'&&x.map==='울진 죽변항 대성수산')Object.assign(x,{title:original[1].items[1].title,map:original[1].items[1].map,...(x.note?.startsWith('대성수산(죽변항길 151)')?{note:original[1].items[1].note}:{})});if(x.title==='국립해양과학관 관람'&&x.map==='국립해양과학관 울진')Object.assign(x,{title:original[1].items[2].title,map:original[1].items[2].map,...(x.note?.startsWith('해양과학 전시를 둘러봐요.')?{note:original[1].items[2].note}:{})});if(x.title==='등기산공원 · 스카이워크'&&x.map==='울진 등기산 스카이워크')Object.assign(x,{title:original[0].items[2].title,map:original[0].items[2].map,...(x.note?.startsWith('후포항 바다 전망 산책.')?{note:original[0].items[2].note}:{})});if(x.title==='성류굴 탐방'&&x.map==='울진 성류굴')Object.assign(x,{title:original[1].items[2].title,map:original[1].items[2].map,...(x.note?.startsWith('동굴 내부 관람은')?{note:original[1].items[2].note}:{})});});if(d.subtitle==='죽변항 · 해양과학관과 왕피천'){d.subtitle=original[1].subtitle;if(d.hint?.startsWith('죽변항에서 식사한 뒤 국립해양과학관을'))d.hint=original[1].hint;}if(d.subtitle==='죽변항 · 울진 바다와 동굴'){d.subtitle=original[1].subtitle;if(d.hint?.startsWith('죽변항과 성류굴은 울진의 대표 볼거리예요.'))d.hint=original[1].hint;}});try{localStorage.setItem('uljinTrip_v3',JSON.stringify(data))}catch{}
+let data;try{data=JSON.parse(localStorage.getItem('uljinTrip_v3'))||structuredClone(original)}catch{data=structuredClone(original)}
+// 기본 일정과 일치하는 날짜만 새 코스로 바꾸고 편집한 날짜는 유지합니다.
+data=data.map((d,i)=>previous[i]&&JSON.stringify(d)===JSON.stringify(previous[i])?structuredClone(original[i]):d);
+try{localStorage.setItem('uljinTrip_v3',JSON.stringify(data))}catch{}
 let selected=0,editTarget=null;
 const $=s=>document.querySelector(s);function save(){localStorage.setItem('uljinTrip_v3',JSON.stringify(data));$('#saveStatus').textContent='변경 내용 저장됨'}function render(){ $('#days').innerHTML=data.map((d,i)=>`<button class="daybtn ${i===selected?'active':''}" data-day="${i}"><span class="daynum">${String(i+1).padStart(2,'0')}</span><span><strong>${d.title}</strong><small>${esc(d.subtitle)}</small></span></button>`).join('');$('#content').innerHTML=data[selected]?`<div class="dayhead"><div><div class="kicker">DAY ${String(selected+1).padStart(2,'0')} · ULJIN TRIP</div><h2 contenteditable="true" data-edit="subtitle">${esc(data[selected].subtitle)}</h2><p>일정 제목을 눌러 수정할 수 있어요</p></div><span class="daycount">${data[selected].items.length}개 일정</span></div><div class="route">${data[selected].items.map((x,j)=>`<article class="item"><div class="itemtop"><span class="time">${esc(x.time)}</span><h3>${esc(x.title)}</h3><span class="tag">${esc(x.type)}</span><div class="item-actions"><button class="iconbtn" title="수정" data-edit-item="${j}">✎</button><button class="iconbtn" title="삭제" data-del="${j}">×</button></div></div><p>${esc(x.note||'')}</p>${x.map?`<a class="maplink" href="https://map.naver.com/p/search/${encodeURIComponent(x.map)}" target="_blank" rel="noreferrer">네이버 지도에서 보기 ↗</a>`:''}</article>`).join('')}</div><div class="footnote"><strong>여행 메모</strong><br><span contenteditable="true" data-edit="hint">${esc(data[selected].hint||'메모를 눌러 이 날짜의 참고사항을 적어보세요.')}</span></div><div style="margin-top:16px"><button class="button primary" id="addItem">＋ 일정 추가</button></div>`:`<div class="empty">날짜를 추가해 여행 일정을 만들어보세요.</div>`;}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2000)}
