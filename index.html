@@ -11,59 +11,41 @@
 @media(max-width:740px){.hero{padding:23px 20px 40px;min-height:270px}.hero h1{margin-top:38px}.wrap{padding:0 13px}.summary{grid-template-columns:1fr 1fr}.sum-card:first-child{grid-column:1/-1}.layout{grid-template-columns:1fr;gap:12px;margin-top:14px}.sidebar{position:static;padding:12px;overflow:auto}.section-label,.side-actions{display:none}.days{display:flex;gap:7px;width:max-content}.daybtn{width:auto;padding:8px 10px;min-width:135px}.daynum{width:30px;height:30px}.content{padding:20px 17px}.dayhead h2{font-size:20px}.item-actions{opacity:1}.item{padding-left:23px}}
 .weather{margin-top:18px;background:white;border:1px solid var(--line);border-radius:18px;padding:20px 22px}.weather-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.weather h2{font-size:21px;margin:4px 0}.weather-now{margin:12px 0;font-size:15px;font-weight:700}.weather-days{display:grid;grid-template-columns:repeat(7,minmax(85px,1fr));gap:8px;overflow:auto}.weather-day{background:#f4f7f3;border-radius:11px;padding:11px 8px;text-align:center;font-size:11px;color:var(--muted)}.weather-day b{display:block;color:var(--ink);font-size:13px;margin:5px 0}.weather-icon{font-size:23px}.weather-note{font-size:11px;color:var(--muted);margin:10px 0 0}.weather a{color:var(--sea)}
 .travel-time{display:inline-block;background:#dff2e8;color:#17665e;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;margin-top:8px}.travel-note{font-size:11px;color:var(--muted);margin-top:7px}
+ .stop-photo{margin:10px 0 0;width:min(240px,100%)}.stop-photo img{display:block;width:100%;height:125px;object-fit:cover;border-radius:11px;background:#e4eeea}.stop-photo figcaption{font-size:10px;color:var(--muted);margin-top:4px}.stop-photo a{color:var(--sea)}.route-total{background:#edf5f0;border-radius:10px;padding:10px 13px;margin-top:15px;color:#17665e;font-size:12px;font-weight:700}.travel-time{text-decoration:none}.travel-time:hover{text-decoration:underline}
 </style></head>
 <body>
-<header class="hero"><div class="top"><div class="brand">SLOW COAST · TRIP PLANNER</div><div class="pill">개인 여행 노트</div></div><h1>울진, 바다 곁에서<br>느긋하게 2박 3일</h1><p>대구에서 출발해 울진의 항구와 해안, 숲길을 천천히 만나는 여행</p><div class="hero-meta"><span>🚗 대구 출발</span><span>🏡 지인 풀빌라 숙박</span><span>🗓 2박 3일</span></div></header>
-<main class="wrap"><section class="summary"><div class="sum-card"><small>여행 흐름</small><strong>대구 → 울진에서 2박 → 대구</strong></div><div class="sum-card"><small>여행 속도</small><strong>여유롭게, 하루 2~3곳</strong></div><div class="sum-card"><small>일정 저장</small><strong id="saveStatus">이 브라우저에 자동 저장</strong></div></section>
+<header class="hero"><div class="top"><div class="brand">SLOW COAST · TRIP PLANNER</div><div class="pill">개인 여행 노트</div></div><h1>울진, 바다 곁에서<br>떠나는 3일 여행</h1><p>대구에서 출발해 울진의 항구와 해안, 숲길을 천천히 만나는 여행</p><div class="hero-meta"><span>🚗 대구 출발</span><span>🏡 오션라포즈 숙박</span><span>🗓 3일 일정</span></div></header>
+<main class="wrap"><section class="summary"><div class="sum-card"><small>여행 흐름</small><strong>대구 → 울진 → 영덕 → 대구</strong></div><div class="sum-card"><small>여행 속도</small><strong>해안과 사찰을 차례로</strong></div><div class="sum-card"><small>일정 저장</small><strong id="saveStatus">이 브라우저에 자동 저장</strong></div></section>
 <section class="weather" aria-labelledby="weatherTitle"><div class="weather-head"><div><div class="kicker">ULJIN WEATHER</div><h2 id="weatherTitle">울진 날씨</h2></div><button class="button" id="weatherRefresh">새로고침</button></div><div id="weatherStatus" class="weather-now" aria-live="polite">날씨를 불러오는 중…</div><div id="weatherDays" class="weather-days"></div><p class="weather-note">울진읍 기준 예보로 해안·산간 날씨는 다를 수 있어요. <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo</a></p></section>
 <div class="layout"><aside class="sidebar"><div class="section-label">여행 일정</div><div class="days" id="days"></div><div class="side-actions"><button class="button primary" id="addDay">＋ 날짜 추가</button><button class="button" id="export">일정 내보내기</button><button class="button" id="reset">처음 일정으로 되돌리기</button></div></aside><section class="content" id="content"></section></div>
 <section class="discover" id="discover"><div class="discover-head"><div><div class="kicker">EXPLORE ULJIN</div><h2>일정에 없어도 둘러볼 곳</h2><p>지역별 볼거리와 식당 후보를 모았어요. 지도 검색으로 위치를 바로 확인할 수 있어요.</p></div></div><div class="map-result" style="margin:15px 0">장소 카드를 누르면 네이버 지도 검색 결과가 새 탭에서 열립니다.</div><div class="filters" id="filters"></div><input class="find" id="findPlace" type="search" placeholder="장소, 음식, 지역 검색"><div class="place-grid" id="placeGrid"></div><p class="fineprint">식당은 울진군 문화관광 등록 정보 등을 바탕으로 한 후보예요. 영업일·운영시간·메뉴·가격을 방문 전에 확인하세요. 울진은 남북으로 길어서 숙소와 가까운 권역부터 골라보면 편합니다.</p></section>
-<div class="sources">차량 예상 경로: <a href="https://project-osrm.org/" target="_blank" rel="noreferrer">OSRM</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · 도로 기준 사전 계산값이에요. 대구는 동대구역, 풍력단지는 관광안내소 기준이며 숙소 관련 일부 구간은 주변 지역 기준의 대략적인 값이에요. 주차·교통 상황에 따라 달라져요. 장소가 정해지지 않은 구간은 시간을 표시하지 않아요.<br>장소·운영 정보: <a href="https://www.uljin.go.kr/tour/" target="_blank" rel="noreferrer">울진군 문화관광</a> · <a href="https://uljin.qposkorea.kr/" target="_blank" rel="noreferrer">죽변해안스카이레일 운행 공지</a></div>
+<div class="sources">자동차 경로는 <a href="https://project-osrm.org/" target="_blank" rel="noreferrer">OSRM</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> 기준이에요. 주차와 교통 상황에 따라 달라지며 일부 좌표는 주변 지점을 사용했어요. 장소와 운영 정보는 <a href="https://www.uljin.go.kr/tour/" target="_blank" rel="noreferrer">울진군 문화관광</a> 및 각 장소의 지도 안내에서 확인하세요.</div>
 </main><div class="toast" id="toast"></div>
 <dialog class="dialog" id="editDialog"><form method="dialog" id="editForm"><h3 id="dialogTitle">일정 추가</h3><div class="form"><input name="time" placeholder="시간 (예: 10:30)"><input name="title" placeholder="장소 또는 일정" required><select name="type"><option>관광</option><option>식사</option><option>카페</option><option>숙소</option><option>이동</option></select><textarea name="note" placeholder="메모 (주소, 먹을 메뉴, 예약 여부 등)"></textarea></div><div class="dialog-actions"><button class="button" value="cancel">취소</button><button class="button primary" id="saveEdit" value="default">저장</button></div></form></dialog>
+<script src="trip-data.js"></script>
 <script>
 function weatherLabel(c){if(c===0)return ['☀️','맑음'];if(c<=2)return ['🌤️','구름 조금'];if(c===3)return ['☁️','흐림'];if(c<=48)return ['🌫️','안개'];if(c<=57)return ['🌦️','이슬비'];if(c<=67)return ['🌧️','비'];if(c<=77)return ['❄️','눈'];if(c<=82)return ['🌧️','소나기'];if(c<=86)return ['🌨️','눈 소나기'];return ['⛈️','뇌우']}
 async function loadWeather(){const status=document.querySelector('#weatherStatus'),grid=document.querySelector('#weatherDays'),button=document.querySelector('#weatherRefresh');button.disabled=true;status.textContent='날씨를 불러오는 중…';try{const params=new URLSearchParams({latitude:'36.99',longitude:'129.40',current:'temperature_2m,apparent_temperature,weather_code,wind_speed_10m',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',timezone:'Asia/Seoul',forecast_days:'7'});const res=await fetch('https://api.open-meteo.com/v1/forecast?'+params);if(!res.ok)throw Error();const {current:c,daily:d}=await res.json();const [icon,label]=weatherLabel(c.weather_code);status.textContent=`${icon} ${label} · ${Math.round(c.temperature_2m)}°C · 체감 ${Math.round(c.apparent_temperature)}°C · 바람 ${Math.round(c.wind_speed_10m)} km/h`;grid.innerHTML=d.time.map((t,i)=>{const [ico,desc]=weatherLabel(d.weather_code[i]);const day=new Date(t+'T12:00:00').toLocaleDateString('ko-KR',{month:'short',day:'numeric',weekday:'short'});return `<div class="weather-day"><div>${day}</div><div class="weather-icon">${ico}</div><b>${desc}</b><div>${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°</div><div>☂ ${d.precipitation_probability_max[i]}%</div></div>`}).join('')}catch{status.textContent='날씨를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러주세요.';grid.innerHTML=''}finally{button.disabled=false}}
 document.querySelector('#weatherRefresh').addEventListener('click',loadWeather);loadWeather();
-const previous=[
-{title:'1일차',subtitle:'울진 도착 · 후포 바다 코스',hint:'대구에서 울진으로 바로 이동하는 날이에요. 후포는 울진 남쪽이라 숙소가 북쪽이면 들르지 말고 숙소 쪽으로 바로 이동하는 편이 좋아요.',items:[
-{time:'09:00',title:'대구 출발 · 울진으로 이동',type:'이동',note:'교통 상황을 확인하고 중간에 휴게소에서 쉬어가요. 풀빌라 위치와 체크인 시간을 먼저 확인.'},
-{time:'12:00',title:'점심 · 후포 손칼국수와 만두',type:'식사',note:'풍경시골손칼국수 후포점에서 칼국수·만두·파전을 후보로 골라요. 영업일과 메뉴를 방문 전에 확인하세요.',map:'울진 후포 풍경시골손칼국수'},
-{time:'13:30',title:'월송정 · 월송정 솔숲 산책',type:'관광',note:'후포에서 북쪽으로 이동하며 정자와 솔숲을 둘러봐요. 바람이 강하면 산책 시간을 줄여요.',map:'울진 월송정'},
-{time:'15:30',title:'풀빌라 체크인 · 장보기',type:'숙소',note:'수영장 이용 시간, 바비큐 가능 여부와 준비물을 호스트에게 확인해요. 후포를 들르지 않았다면 숙소 주변에서 장보기.'},
-{time:'18:30',title:'저녁 · 풀빌라 바비큐 또는 근처 식당',type:'식사',note:'바비큐를 한다면 장보기와 준비 시간을 넉넉히. 식당은 숙소 위치를 기준으로 찾아요.'}]},
-{title:'2일차',subtitle:'죽변항 · 하트해변과 왕피천',hint:'죽변항에서 식사한 뒤 폭풍속으로 세트장과 하트해변 전망을 즐겨요. 해안길은 바람과 미끄러운 구간에 주의하고 왕피천 산책은 날씨에 맞춰 조정하세요.',items:[
-{time:'09:30',title:'죽변항 · 죽변등대와 해안 산책',type:'관광',note:'항구와 등대 주변을 둘러보고 바다 풍경을 감상해요.',map:'울진 죽변항 죽변등대'},
-{time:'11:30',title:'점심 · 죽변 산드레 갈비탕',type:'식사',note:'산드레의 왕갈비탕을 후보로 추천해요. 메뉴와 영업 여부를 확인하고, 대안으로 죽변맛집의 오삼불고기도 살펴보세요.',map:'울진 죽변 산드레'},
-{time:'13:30',title:'폭풍속으로 세트장 · 하트해변 산책',type:'관광',note:'죽변등대 옆 세트장에서 바다를 배경으로 사진을 찍고 하트 모양 해변을 감상해요. 바람이 강하면 해안길 산책은 줄여요.',map:'울진 폭풍속으로 세트장'},
-{time:'16:00',title:'왕피천 주변 산책 또는 숙소 휴식',type:'관광',note:'날씨와 체력에 따라 왕피천 주변을 걷거나 풀빌라에서 쉬어요.',map:'울진 왕피천'},
-{time:'19:00',title:'저녁 · 숙소 근처에서 편하게',type:'식사',note:'울진읍·죽변·후포 중 숙소와 가까운 곳으로. 긴 해안 이동은 하루에 한 번만 잡아요.'}]},
-{title:'3일차',subtitle:'울진에서 여유롭게 · 대구 귀가',hint:'숙소에서 체크아웃한 뒤 서쪽으로 대구에 돌아가는 길을 고려해 불영사·불영사계곡을 선택 코스로 넣었어요. 시간이 빠듯하면 바로 귀가하세요.',items:[
-{time:'09:00',title:'체크아웃 · 짐 정리',type:'숙소',note:'풀빌라 정리와 분리수거, 체크아웃 시간은 호스트 안내에 맞춰요.'},
-{time:'10:00',title:'불영사 · 불영사계곡 드라이브',type:'관광',note:'산길과 계곡 전망을 즐기는 내륙 코스. 비·안개가 심하거나 귀가 시간이 빠듯하면 생략해요.',map:'울진 불영사'},
-{time:'12:30',title:'점심 · 울진읍 또는 이동 중 식사',type:'식사',note:'울진읍에서 식사하거나 귀가 동선에 맞춰 휴게소에서 쉬어가요.',map:'울진읍 맛집'},
-{time:'14:00',title:'울진 출발 · 대구로',type:'이동',note:'실제 출발 시각은 풀빌라 위치와 교통 상황에 맞춰 조정해요.'}]}
-];
 const original=[
- {title:'1일차',subtitle:'영덕 두부 점심 · 풍력발전단지 · 울진',hint:'대구에서 영덕 이조손두부에 들른 뒤 해맞이풍력발전단지와 국립울진해양과학관을 방문해요. 이동시간과 관람 마감에 맞춰 조정하세요.',items:[
-{time:'09:00',title:'대구 출발',type:'이동',note:'동대구역을 출발 기준으로 잡았어요. 실제 출발 위치에 따라 시간이 달라져요.'},
-{time:'11:00',title:'점심 · 영덕 이조순두부(이조손두부)',type:'식사',note:'영덕읍 군청길 85. 순두부와 두부 요리를 후보로 골라요. 영업 여부를 확인하세요.',map:'영덕 이조손두부'},
-{time:'12:15',title:'영덕 해맞이풍력발전단지',type:'관광',note:'풍력발전기와 동해 전망을 둘러봐요. 차량 시간은 영덕군 관광안내소(해맞이길 254-20) 기준이에요.',map:'영덕 해맞이풍력발전단지'},
-{time:'14:30',title:'국립울진해양과학관 관람',type:'관광',note:'해양 전시를 둘러봐요. 월요일 휴관과 계절별 입장 마감 시간을 확인하세요.',map:'국립울진해양과학관'},
-{time:'16:30',title:'풀빌라 체크인 · 장보기',type:'숙소',note:'숙소 체크인 시간에 맞춰 조정해요.'},
-{time:'18:30',title:'저녁 · 풀빌라 또는 숙소 근처 식당',type:'식사',note:'바비큐 가능 여부와 준비물을 호스트에게 확인해요.'}]},
-{title:'2일차',subtitle:'월송정 · 평해사구습지 생태공원',hint:'월송정과 평해사구습지 생태공원은 가까워서 함께 둘러보기 좋아요. 울진 남쪽으로 이동하는 시간을 숙소 위치에 맞춰 조정하세요.',items:[
-{time:'09:30',title:'숙소 출발 · 평해로 이동',type:'이동',note:'숙소에서 월송정까지 이동 시간을 확인해요.'},
-{time:'10:30',title:'월송정 · 솔숲 산책',type:'관광',note:'정자와 소나무 숲, 바다 풍경을 둘러봐요.',map:'울진 월송정'},
-{time:'11:30',title:'평해사구습지 생태공원',type:'관광',note:'해안사구와 습지 주변 산책로를 걸어요. 월송정과 가까운 코스예요.',map:'울진 평해사구습지 생태공원'},
-{time:'12:30',title:'점심 · 후포 손칼국수와 만두',type:'식사',note:'풍경시골손칼국수 후포점의 칼국수·만두·파전을 살펴봐요. 영업일을 확인하세요.',map:'울진 후포 풍경시골손칼국수'},
-{time:'15:30',title:'숙소 복귀 · 자유 시간',type:'숙소',note:'해안 산책이나 풀빌라 휴식은 날씨에 맞춰 선택해요.'},
-{time:'19:00',title:'저녁 · 숙소 근처 식당',type:'식사',note:'숙소에서 가까운 식당의 익힌 메뉴를 골라요.'}]},
-{title:'3일차',subtitle:'불영사 · 대구 귀가',hint:'불영사와 불영사계곡을 둘러본 뒤 대구로 돌아가요. 산길과 날씨를 확인하고 귀가 시간을 조정하세요.',items:[
-{time:'09:00',title:'체크아웃 · 짐 정리',type:'숙소',note:'호스트가 안내한 체크아웃 시간에 맞춰요.'},
-{time:'10:30',title:'불영사 · 불영사계곡',type:'관광',note:'사찰과 계곡 풍경을 둘러봐요. 산길 이동 시간을 넉넉히 잡아요.',map:'울진 불영사'},
-{time:'12:30',title:'점심 · 울진읍 또는 이동 중 식사',type:'식사',note:'귀가 동선에 맞춰 익힌 음식 위주로 골라요.',map:'울진읍 한식'},
-{time:'14:00',title:'대구로 귀가',type:'이동',note:'교통 상황에 맞춰 출발 시간을 조정해요.'}]}
+{title:'1일차',subtitle:'죽변항 · 해양과학관 · 아쿠아리움',hint:'대구에서 죽변항으로 이동해 점심을 먹고 두 전시관을 방문한 뒤 오션라포즈로 이동해요.',items:[
+{stop:'home',time:'08:30',title:'대구 본리롯데캐슬 출발',type:'이동',note:'출발 전 교통 상황을 확인해요.',map:'대구 본리롯데캐슬'},
+{stop:'food',time:'11:45',title:'점심 · 제일반점(죽변항)',type:'식사',note:'영업 여부와 점심 대기 시간을 확인해요.',map:'울진 죽변항 제일반점'},
+{stop:'museum',time:'13:00',title:'국립해양과학관',type:'관광',note:'방문일의 휴관 여부와 입장 마감 시간을 확인해요.',map:'국립울진해양과학관'},
+{stop:'aqua',time:'14:45',title:'울진아쿠아리움',type:'관광',note:'왕피천공원 안 아쿠아리움의 관람시간을 확인해요.',map:'울진아쿠아리움'},
+{stop:'lodge',time:'16:30',title:'숙소 · 오션라포즈',type:'숙소',note:'숙소 체크인 안내를 확인해요.',map:'울진 오션라포즈'}]},
+{title:'2일차',subtitle:'옥상 일출 · 불영사 · 망양휴게소 · 후포항',hint:'일출 시각은 여행 날짜와 날씨에 따라 달라져요. 후포항에서 대게 시세와 찜 비용을 확인한 뒤 숙소로 돌아와요.',items:[
+{stop:'sunrise',time:'일출 시각',title:'숙소 옥상 · 일출 감상',type:'숙소',note:'여행 날짜의 일출 시각과 옥상 이용 가능 여부를 확인해요.'},
+{stop:'temple',time:'09:30',title:'불영사',type:'관광',note:'사찰과 계곡 풍경을 둘러봐요.',map:'울진 불영사'},
+{stop:'rest',time:'11:30',title:'망양휴게소',type:'관광',note:'바다 전망을 보며 잠시 쉬어가요.',map:'울진 망양휴게소'},
+{stop:'port',time:'13:00',title:'후포항 · 대게 구매',type:'식사',note:'대게 시세와 중량, 찜 비용을 확인하고 구매해요.',map:'울진 후포항 대게'},
+{stop:'lodge',time:'15:00',title:'숙소 복귀 · 오션라포즈',type:'숙소',note:'대게를 챙겨 숙소로 돌아와요. 음식 반입 안내를 확인해요.',map:'울진 오션라포즈'}]},
+{title:'3일차',subtitle:'등기산 스카이워크 · 영덕 해맞이공원 · 대구 귀가',hint:'체크아웃 후 등기산 스카이워크와 영덕 해맞이공원을 둘러보고 이조순두부에서 식사한 뒤 대구로 돌아가요.',items:[
+{stop:'lodge',time:'09:00',title:'숙소 체크아웃 · 오션라포즈',type:'숙소',note:'숙소의 체크아웃 안내에 맞춰 출발해요.',map:'울진 오션라포즈'},
+{stop:'sky',time:'09:30',title:'등기산 스카이워크',type:'관광',note:'강풍이나 기상 상황에 따른 운영 여부를 확인해요.',map:'울진 등기산 스카이워크'},
+{stop:'sun',time:'11:00',title:'영덕 해맞이공원',type:'관광',note:'창포말등대와 해안 전망을 둘러봐요.',map:'영덕 해맞이공원'},
+{stop:'tofu',time:'12:15',title:'점심 · 이조순두부(이조손두부)',type:'식사',note:'영덕읍 군청길 85. 영업 여부를 확인해요.',map:'영덕 이조손두부'},
+{stop:'home',time:'14:30',title:'대구 본리롯데캐슬로 귀가',type:'이동',note:'교통 상황에 맞춰 출발해요.',map:'대구 본리롯데캐슬'}]}
 ];
 const places=[
 {zone:'남부 · 후포·평해',kind:'여행지',name:'평해사구습지 생태공원',desc:'월송정 인근 해안사구와 습지 산책로. 울진군 평해읍 월송리 319-2.',q:'울진 평해사구습지 생태공원'},
@@ -101,45 +83,55 @@ const places=[
 const zones=['전체','남부 · 후포·평해','중부 · 근남·왕피천','북부 · 죽변·울진읍','내륙 · 불영계곡·금강송'];let activeZone='전체';
 function renderPlaces(){const filters=document.querySelector('#filters');filters.innerHTML=zones.map(z=>`<button class="filter ${activeZone===z?'active':''}" data-zone="${z}">${z}</button>`).join('');const query=document.querySelector('#findPlace').value.trim().toLowerCase();const filtered=places.filter(p=>(activeZone==='전체'||p.zone===activeZone)&&(!query||`${p.zone} ${p.kind} ${p.name} ${p.desc}`.toLowerCase().includes(query)));const grid=document.querySelector('#placeGrid');if(!filtered.length){grid.innerHTML='<div class="no-results">검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.</div>';return}let prev='';grid.innerHTML=filtered.map(p=>{const heading=activeZone==='전체'&&prev!==p.zone?`<div class="zone-title">${p.zone}</div>`:'';prev=p.zone;return `${heading}<article class="place"><span class="type">${p.kind} · ${p.zone.split(' · ')[0]}</span><h3>${p.name}</h3><p>${p.desc}</p><a class="maplink" href="https://map.naver.com/p/search/${encodeURIComponent(p.q)}" target="_blank" rel="noreferrer">네이버 지도에서 보기 ↗</a></article>`}).join('')}
 const browseRoot=document.querySelector('#discover');browseRoot.addEventListener('click',e=>{const b=e.target.closest('[data-zone]');if(b){activeZone=b.dataset.zone;renderPlaces()}});document.querySelector('#findPlace').addEventListener('input',renderPlaces);renderPlaces();
-const priorDayOne={"title":"1일차","subtitle":"울진 도착 · 하트해변과 해양과학관","hint":"죽변에서 하트해변 전망을 본 뒤 국립울진해양과학관으로 이동해요. 과학관 휴관일과 입장 마감 시간을 확인하고 숙소 위치에 맞춰 시간을 조정하세요.","items":[{"time":"09:00","title":"대구 출발 · 울진으로 이동","type":"이동","note":"숙소 위치와 교통 상황을 확인하고 쉬어가며 이동해요."},{"time":"12:00","title":"점심 · 죽변 산드레 갈비탕","type":"식사","note":"왕갈비탕 메뉴와 영업 여부를 확인해요. 대안으로 죽변맛집 오삼불고기도 있어요.","map":"울진 죽변 산드레"},{"time":"13:00","title":"하트해변 · 폭풍속으로 세트장","type":"관광","note":"죽변등대 옆에서 하트 모양 해변을 내려다보고 사진을 찍어요. 강풍에는 해안길을 조심하세요.","map":"울진 폭풍속으로 세트장"},{"time":"14:30","title":"국립울진해양과학관 관람","type":"관광","note":"해양 전시를 둘러봐요. 월요일 휴관과 계절별 입장 마감 시간을 확인하세요.","map":"국립울진해양과학관"},{"time":"16:30","title":"풀빌라 체크인 · 장보기","type":"숙소","note":"숙소 위치와 체크인 시간에 맞춰 조정해요."},{"time":"18:30","title":"저녁 · 풀빌라 또는 숙소 근처 식당","type":"식사","note":"바비큐 가능 여부와 준비물을 호스트에게 확인해요."}]};
-let data;try{data=JSON.parse(localStorage.getItem('uljinTrip_v3'))||structuredClone(original)}catch{data=structuredClone(original)}
-// 기본 일정과 일치하는 날짜만 새 코스로 바꾸고 편집한 날짜는 유지합니다.
-data=data.map((d,i)=>previous[i]&&JSON.stringify(d)===JSON.stringify(previous[i])?structuredClone(original[i]):d);
-if(JSON.stringify(data[0])===JSON.stringify(priorDayOne))data[0]=structuredClone(original[0]);
-try{localStorage.setItem('uljinTrip_v3',JSON.stringify(data))}catch{}
+// 기존에 저장한 일정은 유지하고 새 마지막 날을 추가해요.
+let data;
+try{
+ const current=localStorage.getItem('uljinTrip_v5');
+ const old=localStorage.getItem('uljinTrip_v4');
+ const older=localStorage.getItem('uljinTrip_v3');
+ if(older&&!localStorage.getItem('uljinTrip_v3_backup'))localStorage.setItem('uljinTrip_v3_backup',older);
+ if(current){data=JSON.parse(current)}
+ else if(old){
+   if(!localStorage.getItem('uljinTrip_v4_backup'))localStorage.setItem('uljinTrip_v4_backup',old);
+   data=JSON.parse(old);
+   if(Array.isArray(data)&&data.length===2)data.push(structuredClone(original[2]));
+ }else data=structuredClone(original);
+ if(!Array.isArray(data)||!data.length)data=structuredClone(original);
+}catch{data=structuredClone(original)}
 let selected=0,editTarget=null;
-// OSRM 자동차 경로 사전 계산값. 숙소 위치는 공개하지 않습니다.
-const driveRoutes={
-  'daegu|tofu':[103,124.2], 'tofu|wind':[10,6.2],
-  'wind|museum':[87,83.6], 'museum|lodging':[52,47.1],
-  'lodging|wolsong':[11,4.9], 'lodging|park':[9,4.0],
-  'wolsong|park':[4,0.6], 'park|lunch':[16,10.2],
-  'lunch|lodging':[14,8.5], 'lodging|temple':[61,47.7]
-};
-const stopNames={'울진 월송정':'wolsong','울진 평해사구습지 생태공원':'park','울진 후포 풍경시골손칼국수':'lunch','울진 불영사':'temple','영덕 이조손두부':'tofu','영덕 해맞이풍력발전단지':'wind','국립울진해양과학관':'museum'};
-const stopLabels={daegu:'동대구역',tofu:'이조손두부',wind:'해맞이풍력발전단지',museum:'해양과학관',lodging:'숙소',wolsong:'월송정',park:'평해사구습지 생태공원',lunch:'풍경시골손칼국수',temple:'불영사'};
-function stopId(x){
-  if(Object.prototype.hasOwnProperty.call(stopNames,x.map))return stopNames[x.map];
-  if(x.type==='숙소' && /체크인|숙소 복귀|체크아웃/.test(x.title))return 'lodging';
-  if(x.type==='이동' && /대구 출발/.test(x.title))return 'daegu';
-  return null;
+function stopFor(x){
+ if(x.stop && tripGuide.labels[x.stop])return x.stop;
+ const m=x.map||'';
+ const keys={'대구 본리롯데캐슬':'home','울진 죽변항 제일반점':'food','국립울진해양과학관':'museum','울진 아쿠아리움':'aqua','울진 오션라포즈':'lodge','울진 불영사':'temple','울진 망양휴게소':'rest','울진 후포항 대게':'port','울진 등기산 스카이워크':'sky','영덕 해맞이공원':'sun','영덕 이조손두부':'tofu'};
+ if(keys[m])return keys[m];
+ if(/옥상.*일출/.test(x.title))return 'sunrise';
+ return null;
 }
-function travelLabels(items,day){
-  let from=day>0?'lodging':null;
-  return items.map(x=>{
-    const to=stopId(x);
-    if(!to){if(x.map)from=null;return ''}
-    const route=driveRoutes[from+'|'+to],origin=from;from=to;
-    if(!route)return '';
-    return '<div><span class="travel-time">🚗 '+stopLabels[origin]+' → '+stopLabels[to]+' · 약 '+route[0]+'분 · '+route[1].toFixed(1)+'km</span></div>';
-  });
+function routeInfo(items,day){
+ let from=day>0?'lodge':null,total=0,km=0;
+ const labels=items.map(x=>{
+   const key=stopFor(x),to=key==='sunrise'?'lodge':key;
+   if(!to){from=null;return ''}
+   const origin=from;from=to;
+   const r=tripGuide.routes[origin+'|'+to];
+   if(!r)return '';
+   total+=r[0];km+=r[1];
+   const url='https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(tripGuide.labels[origin])+'&destination='+encodeURIComponent(tripGuide.labels[to]);
+   return '<div><a class="travel-time" href="'+url+'" target="_blank" rel="noreferrer">🚗 '+esc(tripGuide.labels[origin])+' → '+esc(tripGuide.labels[to])+' · 약 '+r[0]+'분 · '+r[1].toFixed(1)+'km ↗</a></div>';
+ });
+ return {labels,total,km};
 }
-
-const $=s=>document.querySelector(s);function save(){localStorage.setItem('uljinTrip_v3',JSON.stringify(data));$('#saveStatus').textContent='변경 내용 저장됨'}function render(){ $('#days').innerHTML=data.map((d,i)=>`<button class="daybtn ${i===selected?'active':''}" data-day="${i}"><span class="daynum">${String(i+1).padStart(2,'0')}</span><span><strong>${d.title}</strong><small>${esc(d.subtitle)}</small></span></button>`).join('');$('#content').innerHTML=data[selected]?`<div class="dayhead"><div><div class="kicker">DAY ${String(selected+1).padStart(2,'0')} · ULJIN TRIP</div><h2 contenteditable="true" data-edit="subtitle">${esc(data[selected].subtitle)}</h2><p>일정 제목을 눌러 수정할 수 있어요</p>${'<div class="travel-note">🚗 이전 장소에서 다음 장소까지 자동차 예상 시간 · 실시간 교통 미반영</div>'}</div><span class="daycount">${data[selected].items.length}개 일정</span></div><div class="route">${data[selected].items.map((x,j)=>`<article class="item"><div class="itemtop"><span class="time">${esc(x.time)}</span><h3>${esc(x.title)}</h3><span class="tag">${esc(x.type)}</span><div class="item-actions"><button class="iconbtn" title="수정" data-edit-item="${j}">✎</button><button class="iconbtn" title="삭제" data-del="${j}">×</button></div></div><p>${esc(x.note||'')}</p>${travelLabels(data[selected].items,selected)[j]}${x.map?`<a class="maplink" href="https://map.naver.com/p/search/${encodeURIComponent(x.map)}" target="_blank" rel="noreferrer">네이버 지도에서 보기 ↗</a>`:''}</article>`).join('')}</div><div class="footnote"><strong>여행 메모</strong><br><span contenteditable="true" data-edit="hint">${esc(data[selected].hint||'메모를 눌러 이 날짜의 참고사항을 적어보세요.')}</span></div><div style="margin-top:16px"><button class="button primary" id="addItem">＋ 일정 추가</button></div>`:`<div class="empty">날짜를 추가해 여행 일정을 만들어보세요.</div>`;}
+function photoCard(x){
+ const key=stopFor(x),p=tripGuide.photos[key];
+ if(!p)return '';
+ const credit=p.source?'<a href="'+esc(p.source)+'" target="_blank" rel="noreferrer">사진 출처 ↗</a>':'<span>여행용 일러스트</span>';
+ return '<figure class="stop-photo"><img loading="lazy" src="'+esc(p.file)+'" alt="'+esc(tripGuide.labels[key])+' 대표 이미지"><figcaption>'+credit+'</figcaption></figure>';
+}
+const $=s=>document.querySelector(s);function save(){localStorage.setItem('uljinTrip_v5',JSON.stringify(data));$('#saveStatus').textContent='변경 내용 저장됨'}function render(){ const routes=routeInfo(data[selected]?.items||[],selected); $('#days').innerHTML=data.map((d,i)=>`<button class="daybtn ${i===selected?'active':''}" data-day="${i}"><span class="daynum">${String(i+1).padStart(2,'0')}</span><span><strong>${d.title}</strong><small>${esc(d.subtitle)}</small></span></button>`).join('');$('#content').innerHTML=data[selected]?`<div class="dayhead"><div><div class="kicker">DAY ${String(selected+1).padStart(2,'0')} · ULJIN TRIP</div><h2 contenteditable="true" data-edit="subtitle">${esc(data[selected].subtitle)}</h2><p>일정 제목을 눌러 수정할 수 있어요</p>${'<div class="travel-note">시간표는 예시예요. 자동차 시간은 OSRM 도로 경로 기준이며 실시간 교통은 반영하지 않아요.</div>'}</div><span class="daycount">${data[selected].items.length}개 일정</span></div><div class="route-total">🚗 이 날짜의 확인된 구간 합계 약 ${Math.floor(routes.total/60)}시간 ${routes.total%60}분 · ${routes.km.toFixed(1)}km</div><div class="route">${data[selected].items.map((x,j)=>`<article class="item"><div class="itemtop"><span class="time">${esc(x.time)}</span><h3>${esc(x.title)}</h3><span class="tag">${esc(x.type)}</span><div class="item-actions"><button class="iconbtn" title="수정" data-edit-item="${j}">✎</button><button class="iconbtn" title="삭제" data-del="${j}">×</button></div></div><p>${esc(x.note||'')}</p>${routes.labels[j]}${photoCard(x)}${x.map?`<a class="maplink" href="https://map.naver.com/p/search/${encodeURIComponent(x.map)}" target="_blank" rel="noreferrer">네이버 지도에서 보기 ↗</a>`:''}</article>`).join('')}</div><div class="footnote"><strong>여행 메모</strong><br><span contenteditable="true" data-edit="hint">${esc(data[selected].hint||'메모를 눌러 이 날짜의 참고사항을 적어보세요.')}</span></div><div style="margin-top:16px"><button class="button primary" id="addItem">＋ 일정 추가</button></div>`:`<div class="empty">날짜를 추가해 여행 일정을 만들어보세요.</div>`;}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2000)}
 $('#days').onclick=e=>{let b=e.target.closest('[data-day]');if(b){selected=+b.dataset.day;render()}};$('#content').onclick=e=>{const a=e.target.closest('[data-edit-item]');if(a)openEdit(+a.dataset.editItem);const d=e.target.closest('[data-del]');if(d&&confirm('이 일정을 삭제할까요?')){data[selected].items.splice(+d.dataset.del,1);save();render()}if(e.target.id==='addItem')openEdit(null)};
 $('#content').addEventListener('focusout',e=>{let k=e.target.dataset.edit;if(k){data[selected][k]=e.target.innerText.trim();save();render()}});
 function openEdit(i){editTarget=i;let f=$('#editForm');f.reset();$('#dialogTitle').textContent=i===null?'일정 추가':'일정 수정';if(i!==null){let x=data[selected].items[i];['time','title','type','note'].forEach(k=>f.elements[k].value=x[k]||'')}$('#editDialog').showModal()}
-$('#editForm').onsubmit=e=>{if(e.submitter?.value==='cancel')return;e.preventDefault();let f=e.currentTarget,x={time:f.elements.time.value||'시간 미정',title:f.elements.title.value,type:f.elements.type.value,note:f.elements.note.value};if(editTarget===null)data[selected].items.push(x);else data[selected].items[editTarget]={...data[selected].items[editTarget],...x};data[selected].items.sort((a,b)=>a.time.localeCompare(b.time));save();render();$('#editDialog').close();toast('일정을 저장했어요')};
+$('#editForm').onsubmit=e=>{if(e.submitter?.value==='cancel')return;e.preventDefault();let f=e.currentTarget,x={time:f.elements.time.value||'시간 미정',title:f.elements.title.value,type:f.elements.type.value,note:f.elements.note.value};if(editTarget===null)data[selected].items.push(x);else data[selected].items[editTarget]={...data[selected].items[editTarget],...x};data[selected].items.sort((a,b)=>(a.time==='일출 시각'?'00:00':a.time).localeCompare(b.time==='일출 시각'?'00:00':b.time));save();render();$('#editDialog').close();toast('일정을 저장했어요')};
 $('#addDay').onclick=()=>{data.push({title:`${data.length+1}일차`,subtitle:'새로운 일정',hint:'이 날짜의 메모를 입력하세요.',items:[]});selected=data.length-1;save();render()};$('#reset').onclick=()=>{if(confirm('직접 수정한 일정을 지우고 울진 기본 일정으로 되돌릴까요?')){data=structuredClone(original);selected=0;save();render();toast('기본 일정으로 되돌렸어요')}};$('#export').onclick=()=>{let text=data.map((d,i)=>`${d.title} · ${d.subtitle}\n${d.items.map(x=>`${x.time} ${x.title} [${x.type}] — ${x.note}`).join('\n')}`).join('\n\n');if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>toast('일정을 클립보드에 복사했어요')).catch(()=>download(text))}else download(text)};function download(t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='울진여행일정.txt';a.click();URL.revokeObjectURL(a.href)}render();
 </script></body></html>
