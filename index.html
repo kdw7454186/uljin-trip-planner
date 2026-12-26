@@ -18,7 +18,7 @@
 <section class="weather" aria-labelledby="weatherTitle"><div class="weather-head"><div><div class="kicker">ULJIN WEATHER</div><h2 id="weatherTitle">울진 날씨</h2></div><button class="button" id="weatherRefresh">새로고침</button></div><div id="weatherStatus" class="weather-now" aria-live="polite">날씨를 불러오는 중…</div><div id="weatherDays" class="weather-days"></div><p class="weather-note">울진읍 기준 예보로 해안·산간 날씨는 다를 수 있어요. <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo</a></p></section>
 <div class="layout"><aside class="sidebar"><div class="section-label">여행 일정</div><div class="days" id="days"></div><div class="side-actions"><button class="button primary" id="addDay">＋ 날짜 추가</button><button class="button" id="export">일정 내보내기</button><button class="button" id="reset">처음 일정으로 되돌리기</button></div></aside><section class="content" id="content"></section></div>
 <section class="discover" id="discover"><div class="discover-head"><div><div class="kicker">EXPLORE ULJIN</div><h2>일정에 없어도 둘러볼 곳</h2><p>지역별 볼거리와 식당 후보를 모았어요. 지도 검색으로 위치를 바로 확인할 수 있어요.</p></div></div><div class="map-result" style="margin:15px 0">장소 카드를 누르면 네이버 지도 검색 결과가 새 탭에서 열립니다.</div><div class="filters" id="filters"></div><input class="find" id="findPlace" type="search" placeholder="장소, 음식, 지역 검색"><div class="place-grid" id="placeGrid"></div><p class="fineprint">식당은 울진군 문화관광 등록 정보 등을 바탕으로 한 후보예요. 영업일·운영시간·메뉴·가격을 방문 전에 확인하세요. 울진은 남북으로 길어서 숙소와 가까운 권역부터 골라보면 편합니다.</p></section>
-<div class="sources">차량 예상 경로: <a href="https://project-osrm.org/" target="_blank" rel="noreferrer">OSRM</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · 숙소 기준 사전 계산값이며 주차·교통 상황에 따라 달라져요. 숙소가 바뀌면 다시 계산해야 해요.<br>장소·운영 정보: <a href="https://www.uljin.go.kr/tour/" target="_blank" rel="noreferrer">울진군 문화관광</a> · <a href="https://uljin.qposkorea.kr/" target="_blank" rel="noreferrer">죽변해안스카이레일 운행 공지</a></div>
+<div class="sources">차량 예상 경로: <a href="https://project-osrm.org/" target="_blank" rel="noreferrer">OSRM</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · 도로 기준 사전 계산값이에요. 대구는 동대구역, 풍력단지는 관광안내소 기준이며 숙소 관련 일부 구간은 주변 지역 기준의 대략적인 값이에요. 주차·교통 상황에 따라 달라져요. 장소가 정해지지 않은 구간은 시간을 표시하지 않아요.<br>장소·운영 정보: <a href="https://www.uljin.go.kr/tour/" target="_blank" rel="noreferrer">울진군 문화관광</a> · <a href="https://uljin.qposkorea.kr/" target="_blank" rel="noreferrer">죽변해안스카이레일 운행 공지</a></div>
 </main><div class="toast" id="toast"></div>
 <dialog class="dialog" id="editDialog"><form method="dialog" id="editForm"><h3 id="dialogTitle">일정 추가</h3><div class="form"><input name="time" placeholder="시간 (예: 10:30)"><input name="title" placeholder="장소 또는 일정" required><select name="type"><option>관광</option><option>식사</option><option>카페</option><option>숙소</option><option>이동</option></select><textarea name="note" placeholder="메모 (주소, 먹을 메뉴, 예약 여부 등)"></textarea></div><div class="dialog-actions"><button class="button" value="cancel">취소</button><button class="button primary" id="saveEdit" value="default">저장</button></div></form></dialog>
 <script>
@@ -45,12 +45,12 @@ const previous=[
 {time:'14:00',title:'울진 출발 · 대구로',type:'이동',note:'실제 출발 시각은 풀빌라 위치와 교통 상황에 맞춰 조정해요.'}]}
 ];
 const original=[
-{title:'1일차',subtitle:'울진 도착 · 하트해변과 해양과학관',hint:'죽변에서 하트해변 전망을 본 뒤 국립울진해양과학관으로 이동해요. 과학관 휴관일과 입장 마감 시간을 확인하고 숙소 위치에 맞춰 시간을 조정하세요.',items:[
-{time:'09:00',title:'대구 출발 · 울진으로 이동',type:'이동',note:'숙소 위치와 교통 상황을 확인하고 쉬어가며 이동해요.'},
-{time:'12:00',title:'점심 · 죽변 산드레 갈비탕',type:'식사',note:'왕갈비탕 메뉴와 영업 여부를 확인해요. 대안으로 죽변맛집 오삼불고기도 있어요.',map:'울진 죽변 산드레'},
-{time:'13:00',title:'하트해변 · 폭풍속으로 세트장',type:'관광',note:'죽변등대 옆에서 하트 모양 해변을 내려다보고 사진을 찍어요. 강풍에는 해안길을 조심하세요.',map:'울진 폭풍속으로 세트장'},
+ {title:'1일차',subtitle:'영덕 두부 점심 · 풍력발전단지 · 울진',hint:'대구에서 영덕 이조손두부에 들른 뒤 해맞이풍력발전단지와 국립울진해양과학관을 방문해요. 이동시간과 관람 마감에 맞춰 조정하세요.',items:[
+{time:'09:00',title:'대구 출발',type:'이동',note:'동대구역을 출발 기준으로 잡았어요. 실제 출발 위치에 따라 시간이 달라져요.'},
+{time:'11:00',title:'점심 · 영덕 이조순두부(이조손두부)',type:'식사',note:'영덕읍 군청길 85. 순두부와 두부 요리를 후보로 골라요. 영업 여부를 확인하세요.',map:'영덕 이조손두부'},
+{time:'12:15',title:'영덕 해맞이풍력발전단지',type:'관광',note:'풍력발전기와 동해 전망을 둘러봐요. 차량 시간은 영덕군 관광안내소(해맞이길 254-20) 기준이에요.',map:'영덕 해맞이풍력발전단지'},
 {time:'14:30',title:'국립울진해양과학관 관람',type:'관광',note:'해양 전시를 둘러봐요. 월요일 휴관과 계절별 입장 마감 시간을 확인하세요.',map:'국립울진해양과학관'},
-{time:'16:30',title:'풀빌라 체크인 · 장보기',type:'숙소',note:'숙소 위치와 체크인 시간에 맞춰 조정해요.'},
+{time:'16:30',title:'풀빌라 체크인 · 장보기',type:'숙소',note:'숙소 체크인 시간에 맞춰 조정해요.'},
 {time:'18:30',title:'저녁 · 풀빌라 또는 숙소 근처 식당',type:'식사',note:'바비큐 가능 여부와 준비물을 호스트에게 확인해요.'}]},
 {title:'2일차',subtitle:'월송정 · 평해사구습지 생태공원',hint:'월송정과 평해사구습지 생태공원은 가까워서 함께 둘러보기 좋아요. 울진 남쪽으로 이동하는 시간을 숙소 위치에 맞춰 조정하세요.',items:[
 {time:'09:30',title:'숙소 출발 · 평해로 이동',type:'이동',note:'숙소에서 월송정까지 이동 시간을 확인해요.'},
@@ -101,23 +101,41 @@ const places=[
 const zones=['전체','남부 · 후포·평해','중부 · 근남·왕피천','북부 · 죽변·울진읍','내륙 · 불영계곡·금강송'];let activeZone='전체';
 function renderPlaces(){const filters=document.querySelector('#filters');filters.innerHTML=zones.map(z=>`<button class="filter ${activeZone===z?'active':''}" data-zone="${z}">${z}</button>`).join('');const query=document.querySelector('#findPlace').value.trim().toLowerCase();const filtered=places.filter(p=>(activeZone==='전체'||p.zone===activeZone)&&(!query||`${p.zone} ${p.kind} ${p.name} ${p.desc}`.toLowerCase().includes(query)));const grid=document.querySelector('#placeGrid');if(!filtered.length){grid.innerHTML='<div class="no-results">검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.</div>';return}let prev='';grid.innerHTML=filtered.map(p=>{const heading=activeZone==='전체'&&prev!==p.zone?`<div class="zone-title">${p.zone}</div>`:'';prev=p.zone;return `${heading}<article class="place"><span class="type">${p.kind} · ${p.zone.split(' · ')[0]}</span><h3>${p.name}</h3><p>${p.desc}</p><a class="maplink" href="https://map.naver.com/p/search/${encodeURIComponent(p.q)}" target="_blank" rel="noreferrer">네이버 지도에서 보기 ↗</a></article>`}).join('')}
 const browseRoot=document.querySelector('#discover');browseRoot.addEventListener('click',e=>{const b=e.target.closest('[data-zone]');if(b){activeZone=b.dataset.zone;renderPlaces()}});document.querySelector('#findPlace').addEventListener('input',renderPlaces);renderPlaces();
+const priorDayOne={"title":"1일차","subtitle":"울진 도착 · 하트해변과 해양과학관","hint":"죽변에서 하트해변 전망을 본 뒤 국립울진해양과학관으로 이동해요. 과학관 휴관일과 입장 마감 시간을 확인하고 숙소 위치에 맞춰 시간을 조정하세요.","items":[{"time":"09:00","title":"대구 출발 · 울진으로 이동","type":"이동","note":"숙소 위치와 교통 상황을 확인하고 쉬어가며 이동해요."},{"time":"12:00","title":"점심 · 죽변 산드레 갈비탕","type":"식사","note":"왕갈비탕 메뉴와 영업 여부를 확인해요. 대안으로 죽변맛집 오삼불고기도 있어요.","map":"울진 죽변 산드레"},{"time":"13:00","title":"하트해변 · 폭풍속으로 세트장","type":"관광","note":"죽변등대 옆에서 하트 모양 해변을 내려다보고 사진을 찍어요. 강풍에는 해안길을 조심하세요.","map":"울진 폭풍속으로 세트장"},{"time":"14:30","title":"국립울진해양과학관 관람","type":"관광","note":"해양 전시를 둘러봐요. 월요일 휴관과 계절별 입장 마감 시간을 확인하세요.","map":"국립울진해양과학관"},{"time":"16:30","title":"풀빌라 체크인 · 장보기","type":"숙소","note":"숙소 위치와 체크인 시간에 맞춰 조정해요."},{"time":"18:30","title":"저녁 · 풀빌라 또는 숙소 근처 식당","type":"식사","note":"바비큐 가능 여부와 준비물을 호스트에게 확인해요."}]};
 let data;try{data=JSON.parse(localStorage.getItem('uljinTrip_v3'))||structuredClone(original)}catch{data=structuredClone(original)}
 // 기본 일정과 일치하는 날짜만 새 코스로 바꾸고 편집한 날짜는 유지합니다.
 data=data.map((d,i)=>previous[i]&&JSON.stringify(d)===JSON.stringify(previous[i])?structuredClone(original[i]):d);
+if(JSON.stringify(data[0])===JSON.stringify(priorDayOne))data[0]=structuredClone(original[0]);
 try{localStorage.setItem('uljinTrip_v3',JSON.stringify(data))}catch{}
 let selected=0,editTarget=null;
-// 고정된 숙소 기준으로 미리 계산한 차량 경로입니다. 숙소 주소는 공개하지 않습니다.
-const lodgingRoutes={
-  '울진 월송정':{minutes:11,km:4.9},
-  '울진 평해사구습지 생태공원':{minutes:9,km:4.0},
-  '울진 불영사':{minutes:61,km:47.7}
+// OSRM 자동차 경로 사전 계산값. 숙소 위치는 공개하지 않습니다.
+const driveRoutes={
+  'daegu|tofu':[103,124.2], 'tofu|wind':[10,6.2],
+  'wind|museum':[87,83.6], 'museum|lodging':[52,47.1],
+  'lodging|wolsong':[11,4.9], 'lodging|park':[9,4.0],
+  'wolsong|park':[4,0.6], 'park|lunch':[16,10.2],
+  'lunch|lodging':[14,8.5], 'lodging|temple':[61,47.7]
 };
-function travelEstimate(x,day){
-  const route=day>=1 && Object.prototype.hasOwnProperty.call(lodgingRoutes,x.map) ? lodgingRoutes[x.map] : null;
-  return route ? '<div><span class="travel-time">🚗 숙소 출발 · 약 '+route.minutes+'분 · '+route.km.toFixed(1)+'km</span></div>' : '';
+const stopNames={'울진 월송정':'wolsong','울진 평해사구습지 생태공원':'park','울진 후포 풍경시골손칼국수':'lunch','울진 불영사':'temple','영덕 이조손두부':'tofu','영덕 해맞이풍력발전단지':'wind','국립울진해양과학관':'museum'};
+const stopLabels={daegu:'동대구역',tofu:'이조손두부',wind:'해맞이풍력발전단지',museum:'해양과학관',lodging:'숙소',wolsong:'월송정',park:'평해사구습지 생태공원',lunch:'풍경시골손칼국수',temple:'불영사'};
+function stopId(x){
+  if(Object.prototype.hasOwnProperty.call(stopNames,x.map))return stopNames[x.map];
+  if(x.type==='숙소' && /체크인|숙소 복귀|체크아웃/.test(x.title))return 'lodging';
+  if(x.type==='이동' && /대구 출발/.test(x.title))return 'daegu';
+  return null;
+}
+function travelLabels(items,day){
+  let from=day>0?'lodging':null;
+  return items.map(x=>{
+    const to=stopId(x);
+    if(!to){if(x.map)from=null;return ''}
+    const route=driveRoutes[from+'|'+to],origin=from;from=to;
+    if(!route)return '';
+    return '<div><span class="travel-time">🚗 '+stopLabels[origin]+' → '+stopLabels[to]+' · 약 '+route[0]+'분 · '+route[1].toFixed(1)+'km</span></div>';
+  });
 }
 
-const $=s=>document.querySelector(s);function save(){localStorage.setItem('uljinTrip_v3',JSON.stringify(data));$('#saveStatus').textContent='변경 내용 저장됨'}function render(){ $('#days').innerHTML=data.map((d,i)=>`<button class="daybtn ${i===selected?'active':''}" data-day="${i}"><span class="daynum">${String(i+1).padStart(2,'0')}</span><span><strong>${d.title}</strong><small>${esc(d.subtitle)}</small></span></button>`).join('');$('#content').innerHTML=data[selected]?`<div class="dayhead"><div><div class="kicker">DAY ${String(selected+1).padStart(2,'0')} · ULJIN TRIP</div><h2 contenteditable="true" data-edit="subtitle">${esc(data[selected].subtitle)}</h2><p>일정 제목을 눌러 수정할 수 있어요</p>${selected>=1?'<div class="travel-note">🚗 각 장소까지 숙소 출발 기준 · 실시간 교통 미반영</div>':''}</div><span class="daycount">${data[selected].items.length}개 일정</span></div><div class="route">${data[selected].items.map((x,j)=>`<article class="item"><div class="itemtop"><span class="time">${esc(x.time)}</span><h3>${esc(x.title)}</h3><span class="tag">${esc(x.type)}</span><div class="item-actions"><button class="iconbtn" title="수정" data-edit-item="${j}">✎</button><button class="iconbtn" title="삭제" data-del="${j}">×</button></div></div><p>${esc(x.note||'')}</p>${travelEstimate(x,selected)}${x.map?`<a class="maplink" href="https://map.naver.com/p/search/${encodeURIComponent(x.map)}" target="_blank" rel="noreferrer">네이버 지도에서 보기 ↗</a>`:''}</article>`).join('')}</div><div class="footnote"><strong>여행 메모</strong><br><span contenteditable="true" data-edit="hint">${esc(data[selected].hint||'메모를 눌러 이 날짜의 참고사항을 적어보세요.')}</span></div><div style="margin-top:16px"><button class="button primary" id="addItem">＋ 일정 추가</button></div>`:`<div class="empty">날짜를 추가해 여행 일정을 만들어보세요.</div>`;}
+const $=s=>document.querySelector(s);function save(){localStorage.setItem('uljinTrip_v3',JSON.stringify(data));$('#saveStatus').textContent='변경 내용 저장됨'}function render(){ $('#days').innerHTML=data.map((d,i)=>`<button class="daybtn ${i===selected?'active':''}" data-day="${i}"><span class="daynum">${String(i+1).padStart(2,'0')}</span><span><strong>${d.title}</strong><small>${esc(d.subtitle)}</small></span></button>`).join('');$('#content').innerHTML=data[selected]?`<div class="dayhead"><div><div class="kicker">DAY ${String(selected+1).padStart(2,'0')} · ULJIN TRIP</div><h2 contenteditable="true" data-edit="subtitle">${esc(data[selected].subtitle)}</h2><p>일정 제목을 눌러 수정할 수 있어요</p>${'<div class="travel-note">🚗 이전 장소에서 다음 장소까지 자동차 예상 시간 · 실시간 교통 미반영</div>'}</div><span class="daycount">${data[selected].items.length}개 일정</span></div><div class="route">${data[selected].items.map((x,j)=>`<article class="item"><div class="itemtop"><span class="time">${esc(x.time)}</span><h3>${esc(x.title)}</h3><span class="tag">${esc(x.type)}</span><div class="item-actions"><button class="iconbtn" title="수정" data-edit-item="${j}">✎</button><button class="iconbtn" title="삭제" data-del="${j}">×</button></div></div><p>${esc(x.note||'')}</p>${travelLabels(data[selected].items,selected)[j]}${x.map?`<a class="maplink" href="https://map.naver.com/p/search/${encodeURIComponent(x.map)}" target="_blank" rel="noreferrer">네이버 지도에서 보기 ↗</a>`:''}</article>`).join('')}</div><div class="footnote"><strong>여행 메모</strong><br><span contenteditable="true" data-edit="hint">${esc(data[selected].hint||'메모를 눌러 이 날짜의 참고사항을 적어보세요.')}</span></div><div style="margin-top:16px"><button class="button primary" id="addItem">＋ 일정 추가</button></div>`:`<div class="empty">날짜를 추가해 여행 일정을 만들어보세요.</div>`;}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2000)}
 $('#days').onclick=e=>{let b=e.target.closest('[data-day]');if(b){selected=+b.dataset.day;render()}};$('#content').onclick=e=>{const a=e.target.closest('[data-edit-item]');if(a)openEdit(+a.dataset.editItem);const d=e.target.closest('[data-del]');if(d&&confirm('이 일정을 삭제할까요?')){data[selected].items.splice(+d.dataset.del,1);save();render()}if(e.target.id==='addItem')openEdit(null)};
 $('#content').addEventListener('focusout',e=>{let k=e.target.dataset.edit;if(k){data[selected][k]=e.target.innerText.trim();save();render()}});
